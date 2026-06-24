@@ -15,12 +15,12 @@ abstract class BaseAuthAction extends BaseAction
 {
     protected function getAuthCookie(string $token): SymfonyCookie
     {
-        return Cookie::make(
-            name: 'token',
-            value: $token,
-            secure: true,
-            sameSite: 'None',
-        );
+    return Cookie::make(
+       name: 'token',
+       value: $token,
+       secure: filter_var(env('SESSION_SECURE_COOKIE', true), FILTER_VALIDATE_BOOLEAN),
+       sameSite: env('SESSION_SAME_SITE', 'None'),
+);
     }
 
     protected function addTokenToResponse(JsonResponse|Response $response, ?string $token): JsonResponse
